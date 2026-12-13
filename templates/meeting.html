@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block hero %}
+  <div class="hero">
+    <h1>{{ topic }}</h1>
+    <p class="subtitle">Дата встречи: {{ date_mentioned }}</p>
+    <div class="meta-row">
+      {% for person in participants %}<span class="chip neutral">{{ person }}</span>{% endfor %}
+    </div>
+  </div>
+{% endblock %}
+
+{% block content %}
+
+  <section>
+    <h2>Краткое содержание</h2>
+    <p class="quote">{{ summary }}</p>
+  </section>
+
+  <section>
+    <h2>Принятые решения</h2>
+    <div class="card">
+      {% if decisions %}
+        <ul class="clean done">
+          {% for item in decisions %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty-note">Решения не зафиксированы.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <section>
+    <h2>Задачи</h2>
+    {% if tasks %}
+      <table class="data">
+        <thead>
+          <tr><th style="width:55%">Задача</th><th style="width:25%">Ответственный</th><th style="width:20%">Срок</th></tr>
+        </thead>
+        <tbody>
+          {% for t in tasks %}
+            <tr>
+              <td>{{ t.task }}</td>
+              <td>{{ t.owner }}</td>
+              <td>{{ t.due }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="empty-note">Задачи не выделены.</p>
+    {% endif %}
+  </section>
+
+  <div class="grid-2">
+    <section>
+      <h2>Открытые вопросы</h2>
+      <div class="card">
+        {% if open_questions %}
+          <ul class="clean">
+            {% for item in open_questions %}<li>{{ item }}</li>{% endfor %}
+          </ul>
+        {% else %}
+          <p class="empty-note">Нет.</p>
+        {% endif %}
+      </div>
+    </section>
+
+    <section>
+      <h2>Риски и блокеры</h2>
+      <div class="card">
+        {% if risks %}
+          <ul class="clean risks">
+            {% for item in risks %}<li>{{ item }}</li>{% endfor %}
+          </ul>
+        {% else %}
+          <p class="empty-note">Нет.</p>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+
+  <section>
+    <h2>Следующие шаги</h2>
+    {% if next_steps %}
+      <ol class="steps">
+        {% for item in next_steps %}<li>{{ item }}</li>{% endfor %}
+      </ol>
+    {% else %}
+      <p class="empty-note">Не определены.</p>
+    {% endif %}
+  </section>
+
+{% endblock %}

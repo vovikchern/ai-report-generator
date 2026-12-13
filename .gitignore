@@ -1,0 +1,26 @@
+# --- Секреты ---
+.env
+
+# --- Сгенерированные артефакты ---
+reports/*.pdf
+reports/preview_*.html
+reports/_*.png
+logs/*.log*
+output/images/*.png
+
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# --- Служебное ---
+_weasy_test.pdf
+~$*.docx
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

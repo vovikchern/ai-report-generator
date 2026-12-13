@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block hero %}
+  <div class="hero">
+    <h1>{{ project }}</h1>
+    <p class="subtitle">Концепция оформления управленческого дашборда</p>
+    <div class="meta-row">
+      {% if audience and audience != "не обсуждались" %}<span class="chip neutral">Для кого: {{ audience }}</span>{% endif %}
+    </div>
+  </div>
+{% endblock %}
+
+{% block content %}
+
+  <section>
+    <h2>Визуальный стиль</h2>
+    <p class="quote">{{ style_description }}</p>
+  </section>
+
+  <section>
+    <h2>Макет экрана (AI-визуализация)</h2>
+    {% if image_data_uri is defined and image_data_uri %}
+      <figure class="concept">
+        <img src="{{ image_data_uri }}" alt="Макет дашборда">
+        <figcaption>Макет собран по описанию концепции — не финальный дизайн, а референс.</figcaption>
+      </figure>
+    {% else %}
+      <div class="card">
+        <p class="empty-note">
+          Изображение не было сгенерировано (отчёт собран без картинки).
+          Проверьте IMAGE_MODEL в .env и логи в logs/app.log.
+        </p>
+      </div>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>Цветовая палитра</h2>
+    <div class="card">
+      <div class="palette">
+        {% for item in color_palette %}
+          <div class="swatch">
+            <div class="box" style="background: {{ item | hex_color }}"></div>
+            {{ item }}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <div class="grid-2">
+    <section>
+      <h2>Структура экрана</h2>
+      <div class="card">
+        {% if layout %}
+          <ol class="steps">
+            {% for item in layout %}<li>{{ item }}</li>{% endfor %}
+          </ol>
+        {% else %}
+          <p class="empty-note">Не описана.</p>
+        {% endif %}
+      </div>
+    </section>
+
+    <section>
+      <h2>Ключевые показатели (KPI)</h2>
+      <div class="card">
+        {% if kpi_widgets %}
+          {% for item in kpi_widgets %}<span class="chip">{{ item }}</span>{% endfor %}
+        {% else %}
+          <p class="empty-note">Не определены.</p>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+
+  <section>
+    <h2>Рекомендации по реализации</h2>
+    <div class="card">
+      {% if recommendations %}
+        <ul class="clean">
+          {% for item in recommendations %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty-note">Нет.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <section>
+    <h2>Следующие шаги</h2>
+    {% if next_steps %}
+      <ol class="steps">
+        {% for item in next_steps %}<li>{{ item }}</li>{% endfor %}
+      </ol>
+    {% else %}
+      <p class="empty-note">Не определены.</p>
+    {% endif %}
+  </section>
+
+{% endblock %}

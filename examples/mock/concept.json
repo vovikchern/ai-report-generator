@@ -1,0 +1,38 @@
+{
+  "project": "Портал аналитики «СтройМонтаж-Регион» — сводка по объектам",
+  "audience": "финансовый директор, руководители проектов, экономисты",
+  "style_description": "Спокойный консервативный корпоративный стиль без декоративных эффектов и анимации. Светлый почти белый фон, глубокий синий как основной акцент, крупные цифры на KPI-карточках. Плотность средняя: на первом экране не более четырёх-пяти блоков и одна таблица. Шрифт с табличными цифрами, чтобы единицы не смещались, а ноль не выглядел как буква «О». Цветовая семантика приглушённая: рост задолженности — сдержанный красный, снижение — спокойный зелёный.",
+  "color_palette": [
+    "Фон — #F8FAFC",
+    "Основной акцент — #1E3A8A",
+    "Текст — #0F172A",
+    "Второстепенный текст — #64748B",
+    "Негатив — #B91C1C",
+    "Позитив — #15803D"
+  ],
+  "layout": [
+    "Верхняя строка: четыре KPI-карточки крупным шрифтом — выручка, задолженность заказчиков, кредиторка, кассовый разрыв",
+    "Средний блок: линейный график динамики по месяцам с переключателем периода (текущая дата / конец месяца)",
+    "Нижний блок: таблица по объектам с колонками «объект», «выручка», «задолженность», «статус оплат»",
+    "Боковая панель: фильтр по объекту, по умолчанию подставлен объект пользователя согласно его роли"
+  ],
+  "kpi_widgets": [
+    "Выручка по объектам",
+    "Задолженность заказчиков",
+    "Кредиторка",
+    "Кассовый разрыв"
+  ],
+  "image_prompt": "Clean corporate financial dashboard UI mockup, desktop layout, single screen. Light near-white background (#F8FAFC), deep navy blue accents (#1E3A8A), no gradients, no decorative illustrations, flat minimal design. Top row of four rectangular KPI cards with very large bold numbers and small muted labels. Middle section: a wide line chart with a soft grid, subtle muted red and green trend indicators. Bottom section: a simple data table with alternating row backgrounds and thin dividers. Left thin sidebar with a filter list. Use a monospaced-digit sans-serif font. Calendar-like period switcher in the top right corner. Professional, restrained, high contrast for numbers, generous white space. No text legible, only abstract placeholder labels.",
+  "recommendations": [
+    "Использовать шрифт с табличными цифрами (Inter, Roboto Mono для чисел)",
+    "Отключить любые анимации и градиенты ради строгого вида",
+    "Сделать адаптивную мобильную версию сразу: руководители проектов открывают портал с телефона",
+    "По умолчанию применять фильтр по объекту пользователя согласно роли",
+    "Не подписывать экран словом «дашборд» — заголовок «Сводка по объектам»"
+  ],
+  "next_steps": [
+    "Согласовать концепт на встрече 10 декабря",
+    "После утверждения подготовить интерактивный прототип первого экрана",
+    "Согласовать палитру с корпоративным стилем компании"
+  ]
+}

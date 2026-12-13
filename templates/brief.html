@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block hero %}
+  {% set m = mood | lower %}
+  <div class="hero">
+    <h1>{{ company }}</h1>
+    <p class="subtitle">{{ client_name }}{% if role and role != "не обсуждались" %} — {{ role }}{% endif %}</p>
+    <div class="meta-row">
+      <span class="badge{% if 'позитив' in m %} positive{% elif 'насторож' in m or 'негатив' in m or 'требоват' in m %} negative{% else %} neutral{% endif %}">Настроение: {{ mood }}</span>
+      <span class="chip neutral">Тема: {{ topic }}</span>
+      {% if contact and contact != "не обсуждались" %}<span class="chip neutral">{{ contact }}</span>{% endif %}
+    </div>
+  </div>
+{% endblock %}
+
+{% block content %}
+
+  <section>
+    <h2>Главный запрос</h2>
+    <p class="quote">{{ main_request }}</p>
+  </section>
+
+  <div class="grid-2">
+    <section>
+      <h2>Текущие боли</h2>
+      <div class="card">
+        {% if current_pains %}
+          <ul class="clean">
+            {% for item in current_pains %}<li>{{ item }}</li>{% endfor %}
+          </ul>
+        {% else %}
+          <p class="empty-note">В разговоре не проговаривались.</p>
+        {% endif %}
+      </div>
+    </section>
+
+    <section>
+      <h2>Риски и открытые вопросы</h2>
+      <div class="card">
+        {% if risks %}
+          <ul class="clean risks">
+            {% for item in risks %}<li>{{ item }}</li>{% endfor %}
+          </ul>
+        {% else %}
+          <p class="empty-note">Не выявлены по ходу разговора.</p>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+
+  <section>
+    <h2>Что нужно реализовать</h2>
+    <table class="kv">
+      <tr>
+        <td class="key">Модули и разделы</td>
+        <td class="val">
+          {% if desired_modules %}
+            {% for item in desired_modules %}<span class="chip">{{ item }}</span>{% endfor %}
+          {% else %}<span class="empty-note">не обсуждались</span>{% endif %}
+        </td>
+      </tr>
+      <tr>
+        <td class="key">Источники данных</td>
+        <td class="val">
+          {% if data_sources %}
+            {% for item in data_sources %}<span class="chip">{{ item }}</span>{% endfor %}
+          {% else %}<span class="empty-note">не обсуждались</span>{% endif %}
+        </td>
+      </tr>
+      <tr>
+        <td class="key">Интеграции</td>
+        <td class="val">
+          {% if integrations %}
+            {{ integrations | join("; ") }}
+          {% else %}<span class="empty-note">не обсуждались</span>{% endif %}
+        </td>
+      </tr>
+      <tr>
+        <td class="key">Роли и доступ</td>
+        <td class="val">
+          {% if access_roles %}
+            {{ access_roles | join("; ") }}
+          {% else %}<span class="empty-note">не обсуждались</span>{% endif %}
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <div class="grid-2">
+    <section>
+      <h2>Желаемые сроки</h2>
+      <div class="card">{{ deadline }}</div>
+    </section>
+    <section>
+      <h2>Бюджет</h2>
+      <div class="card">{{ budget }}</div>
+    </section>
+  </div>
+
+  <section>
+    <h2>Следующие шаги</h2>
+    {% if next_steps %}
+      <ol class="steps">
+        {% for item in next_steps %}<li>{{ item }}</li>{% endfor %}
+      </ol>
+    {% else %}
+      <p class="empty-note">Не зафиксированы.</p>
+    {% endif %}
+  </section>
+
+{% endblock %}

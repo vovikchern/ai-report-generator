@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>{{ report_title }}</title>
+  <style>
+    /* ---------- Страница ---------- */
+    @page {
+      size: A4;
+      margin: 16mm 15mm 18mm 15mm;
+      @bottom-left {
+        content: "Сформировано автоматически · {{ generated_at | dt }}";
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        color: #94a3b8;
+      }
+      @bottom-right {
+        content: "стр. " counter(page) " из " counter(pages);
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        color: #94a3b8;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: "Segoe UI", "Inter", Arial, sans-serif;
+      font-size: 10pt;
+      line-height: 1.5;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    /* ---------- Шапка ---------- */
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 6mm;
+      border-bottom: 2px solid #1e3a8a;
+      margin-bottom: 7mm;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 2.5mm;
+      font-size: 9pt;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1e3a8a;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      display: inline-block;
+      width: 6mm; height: 6mm;
+      line-height: 6mm;
+      text-align: center;
+      background: #1e3a8a;
+      color: #fff;
+      border-radius: 1.5mm;
+      font-size: 8pt;
+    }
+    .doc-type {
+      font-size: 8pt;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ---------- Заголовок документа ---------- */
+    .hero {
+      margin-bottom: 6mm;
+    }
+    .hero h1 {
+      font-size: 21pt;
+      line-height: 1.15;
+      margin: 0 0 2mm 0;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+    .hero .subtitle {
+      font-size: 11pt;
+      color: #475569;
+      margin: 0;
+    }
+    .hero .meta-row {
+      margin-top: 3mm;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2mm;
+    }
+
+    /* ---------- Бейджи и чипы ---------- */
+    .chip {
+      display: inline-block;
+      padding: 0.8mm 2.6mm;
+      border-radius: 999px;
+      background: #eff6ff;
+      border: 0.4pt solid #bfdbfe;
+      color: #1d4ed8;
+      font-size: 8.5pt;
+      margin: 0 1mm 1mm 0;
+    }
+    .chip.neutral { background: #f1f5f9; border-color: #e2e8f0; color: #475569; }
+    .badge {
+      display: inline-block;
+      padding: 0.8mm 3mm;
+      border-radius: 1.5mm;
+      font-size: 8.5pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #f1f5f9;
+      color: #475569;
+    }
+    .badge.positive { background: #dcfce7; color: #15803d; }
+    .badge.neutral  { background: #fef9c3; color: #a16207; }
+    .badge.negative { background: #fee2e2; color: #b91c1c; }
+
+    /* ---------- Секции ---------- */
+    section {
+      margin-bottom: 6mm;
+    }
+    /* .keep — не разрывать блок между страницами */
+    section.keep, .card, figure.concept {
+      page-break-inside: avoid;
+    }
+    h2 {
+      font-size: 10pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #1e3a8a;
+      margin: 0 0 2.5mm 0;
+      padding-bottom: 1.5mm;
+      border-bottom: 0.6pt solid #e2e8f0;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 9.5pt;
+      margin: 0 0 1mm 0;
+      color: #334155;
+    }
+
+    .card {
+      background: #f8fafc;
+      border: 0.4pt solid #e2e8f0;
+      border-radius: 2mm;
+      padding: 4mm 4.5mm;
+    }
+
+    .grid-2 { display: flex; gap: 4mm; }
+    .grid-2 > * { flex: 1; }
+
+    .kv { width: 100%; border-collapse: collapse; }
+    .kv td { padding: 1.2mm 0; vertical-align: top; }
+    .kv td.key {
+      width: 32%;
+      color: #64748b;
+      font-size: 9pt;
+    }
+    .kv td.val { font-weight: 500; }
+
+    .quote {
+      border-left: 3px solid #1e3a8a;
+      background: #f8fafc;
+      padding: 3mm 4mm;
+      margin: 0;
+      font-size: 10.5pt;
+      color: #1e293b;
+    }
+
+    ul.clean { margin: 0; padding: 0; list-style: none; }
+    ul.clean li {
+      position: relative;
+      padding-left: 4.5mm;
+      margin-bottom: 1.6mm;
+    }
+    ul.clean li::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 1.7mm;
+      width: 1.6mm; height: 1.6mm;
+      border-radius: 50%;
+      background: #93c5fd;
+    }
+    ol.steps { margin: 0; padding-left: 5mm; }
+    ol.steps li { margin-bottom: 1.6mm; }
+
+    ul.risks li::before { background: #fca5a5; }
+    ul.done li::before { background: #86efac; }
+
+    table.data {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9pt;
+    }
+    table.data th {
+      text-align: left;
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      background: #f1f5f9;
+      padding: 2mm 2.5mm;
+      border-bottom: 0.6pt solid #e2e8f0;
+    }
+    table.data td {
+      padding: 2mm 2.5mm;
+      border-bottom: 0.4pt solid #e2e8f0;
+      vertical-align: top;
+    }
+    table.data tr:nth-child(even) td { background: #fbfdff; }
+    table.data tr { page-break-inside: avoid; }
+
+    .empty-note { color: #94a3b8; font-style: italic; font-size: 9pt; }
+
+    /* ---------- Изображение ---------- */
+    figure.concept {
+      margin: 0;
+      page-break-inside: avoid;
+      text-align: center;
+    }
+    /* Рамка облегает картинку: никакого object-fit с пустыми полями по бокам */
+    figure.concept img {
+      display: block;
+      margin: 0 auto;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 115mm;
+      border: 0.4pt solid #e2e8f0;
+      border-radius: 2mm;
+    }
+    figure.concept figcaption {
+      margin-top: 2.5mm;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+
+    /* ---------- Палитра ---------- */
+    .palette { display: flex; gap: 2.5mm; flex-wrap: wrap; }
+    .swatch {
+      width: 24mm;
+      font-size: 8pt;
+      color: #475569;
+    }
+    .swatch .box {
+      height: 12mm;
+      border-radius: 1.5mm;
+      border: 0.4pt solid rgba(15, 23, 42, 0.12);
+      margin-bottom: 1.2mm;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="doc-header">
+    <div class="brand"><span class="brand-mark">AI</span> Report Engine</div>
+    <div class="doc-type">{{ report_title }}</div>
+  </header>
+
+  {% block hero %}{% endblock %}
+
+  {% block content %}{% endblock %}
+
+</body>
+</html>

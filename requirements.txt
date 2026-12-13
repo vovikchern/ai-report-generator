@@ -1,0 +1,14 @@
+# --- AI ---
+openai>=1.40.0
+
+# --- Шаблоны и PDF ---
+jinja2>=3.1.3
+weasyprint>=62.0
+
+# --- Telegram-бот ---
+python-telegram-bot>=20.7
+
+# --- Прочее ---
+python-dotenv>=1.0.0
+pillow>=10.0.0
+requests>=2.31.0
